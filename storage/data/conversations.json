@@ -1,0 +1,90 @@
+{
+  "linkedin_test_lead_20251223": {
+    "last_updated": "2025-12-23T09:25:39.925192",
+    "platform_detected": "linkedin",
+    "lead_name": "Test Lead",
+    "message_count": 0,
+    "days_since_lead_response": 3,
+    "parsing_confidence": 0.9
+  },
+  "linkedin_john_smith_20251223": {
+    "last_updated": "2025-12-23T14:37:55.643910",
+    "platform_detected": "linkedin",
+    "lead_name": "John Smith",
+    "message_count": 2,
+    "days_since_lead_response": 7,
+    "parsing_confidence": 0.95
+  },
+  "linkedin_sarah_johnson_20251223": {
+    "last_updated": "2025-12-23T14:42:23.843294",
+    "platform_detected": "linkedin",
+    "lead_name": "Sarah Johnson",
+    "message_count": 5,
+    "days_since_lead_response": 370,
+    "parsing_confidence": 0.95
+  },
+  "linkedin_mike_chen_20251223": {
+    "last_updated": "2025-12-23T14:44:42.790560",
+    "platform_detected": "linkedin",
+    "lead_name": "Mike Chen",
+    "message_count": 3,
+    "days_since_lead_response": 2,
+    "parsing_confidence": 1.0
+  },
+  "linkedin_maham_irshad_20251223": {
+    "last_updated": "2025-12-23T17:17:22.386807",
+    "platform_detected": "linkedin",
+    "lead_name": "Maham Irshad",
+    "message_count": 2,
+    "days_since_lead_response": 0,
+    "parsing_confidence": 0.95
+  },
+  "linkedin_merzan_hessou_20251223": {
+    "last_updated": "2025-12-23T16:46:53.148154",
+    "platform_detected": "linkedin",
+    "lead_name": "Merzan Hessou",
+    "message_count": 2,
+    "days_since_lead_response": 67,
+    "parsing_confidence": 0.95
+  },
+  "whatsapp_maham_irshad_20251223": {
+    "last_updated": "2025-12-23T16:49:28.727557",
+    "platform_detected": "whatsapp",
+    "lead_name": "Maham Irshad",
+    "message_count": 6,
+    "days_since_lead_response": 6,
+    "parsing_confidence": 0.95
+  },
+  "linkedin_carey_20251223": {
+    "last_updated": "2025-12-23T18:22:17.853188",
+    "platform_detected": "linkedin",
+    "lead_name": "Carey",
+    "message_count": 1,
+    "days_since_lead_response": null,
+    "parsing_confidence": 0.8
+  },
+  "whatsapp_carey_20251223": {
+    "last_updated": "2025-12-23T17:26:35.319881",
+    "platform_detected": "whatsapp",
+    "lead_name": "Carey",
+    "message_count": 1,
+    "days_since_lead_response": null,
+    "parsing_confidence": 0.9
+  },
+  "whatsapp_bhavik_kamdar_20251223": {
+    "last_updated": "2025-12-23T18:19:12.571209",
+    "platform_detected": "whatsapp",
+    "lead_name": "Bhavik Kamdar",
+    "message_count": 2,
+    "days_since_lead_response": 0,
+    "parsing_confidence": 0.8
+  },
+  "linkedin_bhavik_kamdar_20251223": {
+    "last_updated": "2025-12-23T18:20:48.601202",
+    "platform_detected": "linkedin",
+    "lead_name": "Bhavik Kamdar",
+    "message_count": 2,
+    "days_since_lead_response": 1,
+    "parsing_confidence": 0.75
+  }
+}

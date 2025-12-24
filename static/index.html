@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Follow-Up Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05060b;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #e9ecf5;
+      --muted: #94a0c0;
+      --accent: #7c5dfa;
+      --accent-2: #4cc3ff;
+      --success: #56f0a4;
+      --danger: #ff6b6b;
+      --warning: #f7c948;
+      --shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --blur: blur(24px);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(124,93,250,0.14), transparent 26%),
+                  radial-gradient(circle at 80% 0%, rgba(76,195,255,0.16), transparent 24%),
+                  var(--bg);
+      color: var(--text);
+      padding: 32px;
+    }
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.4px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--blur);
+    }
+    label { font-weight: 600; color: var(--muted); font-size: 13px; }
+    textarea, select, button {
+      width: 100%;
+      font: inherit;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      outline: none;
+      transition: border 0.2s, transform 0.1s;
+    }
+    textarea { min-height: 180px; resize: vertical; }
+    textarea:focus, select:focus { border-color: var(--accent-2); }
+    button {
+      margin-top: 10px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 35px rgba(124,93,250,0.35);
+    }
+    button:hover { transform: translateY(-1px); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .stat-label { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+    .stat-value { font-weight: 700; font-size: 16px; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .status-chip {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .status-warm { color: var(--warning); }
+    .status-cold { color: var(--muted); }
+    .status-active { color: var(--success); }
+    .status-dead { color: var(--danger); }
+    .message-card {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: linear-gradient(140deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    }
+    .message-card pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'Inter', monospace;
+      color: #f8fbff;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: auto;
+      padding: 8px 12px;
+      font-weight: 700;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(17, 20, 32, 0.9);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .section-title { margin: 0 0 10px 0; font-size: 16px; letter-spacing: -0.2px; }
+    .small { color: var(--muted); font-size: 13px; }
+    .raw {
+      max-height: 320px;
+      overflow: auto;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .loading {
+      display: none;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-2);
+      animation: pulse 1s infinite ease-in-out;
+    }
+    .dot:nth-child(2) { animation-delay: 0.15s; }
+    .dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.5; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    @media (max-width: 768px) {
+      body { padding: 20px; }
+      .header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="header">
+      <div>
+        <h1>AI Multi-Platform Follow-Up Agent</h1>
+        <div class="pill-row">
+          <span class="badge">LinkedIn</span>
+          <span class="badge">WhatsApp</span>
+          <span class="badge">Email</span>
+          <span class="badge">Instagram</span>
+        </div>
+      </div>
+      <span class="badge">Nothing auto-sends · Human-in-the-loop</span>
+    </div>
+
+    <div class="card">
+      <div class="two-col">
+        <div>
+          <label for="platform">Platform (optional hint)</label>
+          <select id="platform">
+            <option value="">Auto-detect</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">Email</option>
+            <option value="instagram">Instagram</option>
+          </select>
+        </div>
+        <div>
+          <label>LLM Provider</label>
+          <div class="badge">Gemini (free tier)</div>
+        </div>
+      </div>
+      <label for="chat" style="margin-top:12px;">Paste conversation</label>
+      <textarea id="chat" placeholder="Paste the chat transcript here..."></textarea>
+      <div class="row" style="justify-content: space-between; margin-top:10px;">
+        <div class="loading" id="loading">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <span>Analyzing...</span>
+        </div>
+        <button id="analyze" style="max-width:220px;">Analyze & Generate</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title">Decision</div>
+        <div id="decision">
+          <div class="stat-label">Status</div><div class="status-chip">—</div>
+          <div class="stat-label">Goal</div><div class="stat-value">—</div>
+          <div class="stat-label">When</div><div class="stat-value">—</div>
+          <div class="stat-label">Reason</div><div class="small">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">Intent</div>
+        <div id="intent">
+          <div class="stat-label">Intent</div><div class="stat-value">—</div>
+          <div class="stat-label">Confidence</div><div class="stat-value">—</div>
+          <div class="stat-label">Ghosting</div><div class="stat-value">—</div>
+          <div class="stat-label">Objections</div><div class="small">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Generated Message</div>
+      <div class="message-card">
+        <pre id="message">No follow-up yet.</pre>
+        <button class="copy-btn" id="copy">Copy</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Raw Response (debug)</div>
+      <pre class="raw" id="raw">—</pre>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const statusChipColors = {
+      active: 'status-active',
+      warm_stalled: 'status-warm',
+      cold_stalled: 'status-cold',
+      dead: 'status-dead'
+    };
+
+    const statusEl = document.getElementById('loading');
+    const decisionEl = document.getElementById('decision');
+    const intentEl = document.getElementById('intent');
+    const messageEl = document.getElementById('message');
+    const rawEl = document.getElementById('raw');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    document.getElementById('analyze').onclick = async () => {
+      const chat = document.getElementById('chat').value.trim();
+      const platform_hint = document.getElementById('platform').value || null;
+      if (!chat) {
+        showToast('Please paste a conversation.');
+        return;
+      }
+      statusEl.style.display = 'flex';
+      try {
+        const res = await fetch('/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ raw_chat: chat, platform_hint })
+        });
+        const data = await res.json();
+        rawEl.textContent = JSON.stringify(data, null, 2);
+
+        const dec = data.decision || {};
+        const ia = data.intent_analysis || {};
+        const gm = data.generated_message || {};
+
+        const statusCls = statusChipColors[dec.lead_status] || '';
+        decisionEl.innerHTML = `
+          <div class="stat-label">Status</div><div class="status-chip ${statusCls}">${dec.lead_status ?? '—'}</div>
+          <div class="stat-label">Goal</div><div class="stat-value">${dec.recommended_goal ?? '—'}</div>
+          <div class="stat-label">When</div><div class="stat-value">${dec.recommended_date ?? '—'}</div>
+          <div class="stat-label">Reason</div><div class="small">${dec.strategy_reasoning ?? '—'}</div>
+        `;
+
+        intentEl.innerHTML = `
+          <div class="stat-label">Intent</div><div class="stat-value">${ia.intent ?? '—'}</div>
+          <div class="stat-label">Confidence</div><div class="stat-value">${ia.intent_confidence ?? '—'}</div>
+          <div class="stat-label">Ghosting</div><div class="stat-value">${ia.ghosting_detected ? 'Yes' : 'No'}</div>
+          <div class="stat-label">Objections</div><div class="small">${(ia.objections || []).join(', ') || '—'}</div>
+        `;
+
+        messageEl.textContent = gm.message || 'No follow-up recommended.';
+        showToast('Analysis complete');
+      } catch (err) {
+        showToast('Error running analysis');
+      } finally {
+        statusEl.style.display = 'none';
+      }
+    };
+
+    document.getElementById('copy').onclick = () => {
+      const txt = messageEl.textContent;
+      navigator.clipboard.writeText(txt);
+      showToast('Message copied');
+    };
+  </script>
+</body>
+</html>
+

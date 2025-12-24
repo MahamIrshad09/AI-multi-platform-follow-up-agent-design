@@ -1,0 +1,19 @@
+# AI Multi-Platform Follow-Up Agent
+# Python 3.9+ required
+
+# Core dependencies
+openai>=1.0.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+pydantic>=2.0.0
+
+# Google Gemini (FREE tier available!)
+google-generativeai>=0.3.0
+
+# Date/time handling
+python-dateutil>=2.8.0
+
+# Development
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+httpx>=0.24.0

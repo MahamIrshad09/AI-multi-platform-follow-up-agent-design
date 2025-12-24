@@ -1,0 +1,171 @@
+{
+  "linkedin_maham_irshad_20251223": [
+    {
+      "timestamp": "2025-12-23T16:44:36.083788",
+      "attempt_number": 1,
+      "message": "Hi Maham, glad to connect. I'm curious what recent trends or shifts are most impacting your focus right now in your industry.",
+      "strategy_used": "soft_nudge",
+      "tone_used": "professional",
+      "goal": "provide_value",
+      "full_analysis": {
+        "lead_id": "linkedin_maham_irshad_20251223",
+        "timestamp": "2025-12-23T16:44:36.075308",
+        "parsed": {
+          "platform_detected": "linkedin",
+          "lead_name": "Maham Irshad",
+          "message_count": 5,
+          "days_since_lead_response": 0,
+          "parsing_confidence": 0.95
+        },
+        "intent_analysis": {
+          "intent": "cold",
+          "intent_confidence": 0.9,
+          "buying_signals": [],
+          "objections": [],
+          "ghosting_detected": false,
+          "ghosting_trigger": null,
+          "emotional_tone": "neutral",
+          "key_interests": [],
+          "reasoning": "The lead's response consists solely of emojis and a generic 'For sure' to a non-specific networking message. There are no questions asked, no interest expressed in the product/service, and no commitment to any future steps or discussions. This indicates a very low level of engagement and interest, classifying it as cold."
+        },
+        "decision": {
+          "lead_status": "active",
+          "recommended_goal": "provide_value",
+          "follow_up_recommended": true,
+          "recommended_date": "2025-12-24T10:00:00",
+          "urgency": "medium",
+          "strategy_reasoning": "The lead is active by response time (0 days since last response) but shows cold intent with a generic reply ('For sure' + emojis). The goal is to gently pivot from a non-specific networking message to a more meaningful conversation by offering a light, relevant insight or asking a discovery question to gauge actual interest and build a foundation.",
+          "angle_suggestion": "Acknowledge their 'For sure' and ask an open-ended question about a general trend or challenge in their industry, or something related to their role, to prompt a more specific response and uncover potential areas of interest.",
+          "warnings": [
+            "Lead's intent is cold; avoid any direct sales pitch or product-specific information.",
+            "The initial interaction was very generic; the next message needs to provide a clearer path for engagement.",
+            "This is attempt 1 of 4 max."
+          ]
+        },
+        "generated_message": {
+          "message": "Hi Maham, glad to connect. I'm curious what recent trends or shifts are most impacting your focus right now in your industry.",
+          "tone_used": "professional",
+          "strategy_used": "soft_nudge",
+          "why_this_works": "This message respects her time with its brevity. It's open-ended, inviting a genuine conversation about her professional world without any sales pressure, which is ideal for a cold lead on LinkedIn. It aims to uncover her interests to provide future value.",
+          "alternative_message": "Hi Maham, appreciate the connection. I often find it insightful to hear how others are managing competing priorities in today's fast-paced environment. Is that a challenge you're navigating as well?",
+          "_agent": "MessageAgent",
+          "_success": true
+        },
+        "attempt_number": 1,
+        "max_attempts": 4
+      }
+    }
+  ],
+  "whatsapp_bhavik_kamdar_20251223": [
+    {
+      "timestamp": "2025-12-23T17:28:04.557823",
+      "attempt_number": 1,
+      "message": "Hey Bhavik! Hope your day of thinking things over was productive. If any questions popped up, I'm happy to chat!",
+      "strategy_used": "soft_nudge",
+      "tone_used": "friendly",
+      "goal": "re_engage",
+      "full_analysis": {
+        "lead_id": "whatsapp_bhavik_kamdar_20251223",
+        "timestamp": "2025-12-23T17:28:04.529045",
+        "parsed": {
+          "platform_detected": "whatsapp",
+          "lead_name": "Bhavik Kamdar",
+          "message_count": 2,
+          "days_since_lead_response": 0,
+          "parsing_confidence": 0.85
+        },
+        "intent_analysis": {
+          "intent": "unsure",
+          "intent_confidence": 0.9,
+          "buying_signals": [],
+          "objections": [],
+          "ghosting_detected": false,
+          "ghosting_trigger": null,
+          "emotional_tone": "hesitant",
+          "key_interests": [],
+          "reasoning": "The lead's response 'let me think about it for a day and I will get back to you' is a classic non-committal signal. It indicates they are not ready to commit or proceed, placing them in the 'unsure' category. There are no explicit buying signals or objections raised in this snippet. Since the lead just responded, ghosting has not occurred."
+        },
+        "decision": {
+          "lead_status": "active",
+          "recommended_goal": "re_engage",
+          "follow_up_recommended": true,
+          "recommended_date": "2025-12-25T10:00:00",
+          "urgency": "medium",
+          "strategy_reasoning": "The lead explicitly stated they need 'a day' to think and will get back to you. It's crucial to respect this timeframe. If they don't follow through by their self-imposed deadline (end of 2025-12-24), a gentle check-in on 2025-12-25 is appropriate to re-engage and see if they had a chance to consider or if they have any questions.",
+          "angle_suggestion": "Send a brief message on WhatsApp: 'Hi [Lead Name], just checking in as you mentioned you'd take a day to think things over. Did you have a chance to consider, or did any questions come up?'",
+          "warnings": [
+            "Lead is hesitant and unsure; avoid being pushy.",
+            "This is attempt 1 of 4 max - ensure the message is soft and value-oriented.",
+            "Today is 2025-12-23. The follow-up is planned for 2025-12-25, respecting the lead's request for 'a day' to think (meaning they'd potentially respond on 2025-12-24). If they respond on 2025-12-24, this follow-up will not be sent."
+          ]
+        },
+        "generated_message": {
+          "message": "Hey Bhavik! Hope your day of thinking things over was productive. If any questions popped up, I'm happy to chat!",
+          "tone_used": "friendly",
+          "strategy_used": "soft_nudge",
+          "why_this_works": "It acknowledges his request to think without being pushy or using banned phrases. It's conversational, brief, and offers help, aligning with WhatsApp's friendly tone.",
+          "alternative_message": "Hey Bhavik! No pressure at all, but if anything came to mind since we spoke, I'm here. Happy to clarify anything!",
+          "_agent": "MessageAgent",
+          "_success": true
+        },
+        "attempt_number": 1,
+        "max_attempts": 4
+      }
+    }
+  ],
+  "linkedin_bhavik_kamdar_20251223": [
+    {
+      "timestamp": "2025-12-23T18:20:48.603217",
+      "attempt_number": 1,
+      "message": "Bhavik, when you mentioned needing a day to consider, I wanted to ensure any questions that came up were addressed. Would it be helpful to schedule 10 minutes to clarify anything on your mind?",
+      "strategy_used": "direct_close",
+      "tone_used": "professional",
+      "goal": "close",
+      "full_analysis": {
+        "lead_id": "linkedin_bhavik_kamdar_20251223",
+        "timestamp": "2025-12-23T18:20:48.594960",
+        "parsed": {
+          "platform_detected": "linkedin",
+          "lead_name": "Bhavik Kamdar",
+          "message_count": 2,
+          "days_since_lead_response": 1,
+          "parsing_confidence": 0.75
+        },
+        "intent_analysis": {
+          "intent": "unsure",
+          "intent_confidence": 0.9,
+          "buying_signals": [],
+          "objections": [
+            "Hesitation/Need for more time"
+          ],
+          "ghosting_detected": false,
+          "ghosting_trigger": null,
+          "emotional_tone": "hesitant",
+          "key_interests": [],
+          "reasoning": "The lead explicitly stated, 'let me think about it for a day and I will get back to you,' which is a classic non-committal response indicating an 'unsure' intent. While a day has passed since their last response, it's within the timeframe they suggested, making it premature to classify as ghosting. The 'need for more time' is a soft objection, potentially masking deeper concerns."
+        },
+        "decision": {
+          "lead_status": "active",
+          "recommended_goal": "close",
+          "follow_up_recommended": true,
+          "recommended_date": "2025-12-23T10:00:00",
+          "urgency": "medium",
+          "strategy_reasoning": "The lead explicitly stated they would think about it for a day and get back to us. Exactly one day has passed, making a gentle follow-up appropriate to prompt them to fulfill their stated intention and move the conversation forward. It's too early to classify as stalled or ghosted.",
+          "angle_suggestion": "A polite check-in referencing their previous statement: 'Just checking in as promised. Did you have a chance to think things over, or did any questions come up?'",
+          "warnings": []
+        },
+        "generated_message": {
+          "message": "Bhavik, when you mentioned needing a day to consider, I wanted to ensure any questions that came up were addressed. Would it be helpful to schedule 10 minutes to clarify anything on your mind?",
+          "tone_used": "professional",
+          "strategy_used": "direct_close",
+          "why_this_works": "It directly references his previous statement, offers a clear value (clarification), and proposes a low-friction next step without using any banned phrases or appearing pushy.",
+          "alternative_message": "Bhavik, after you mentioned taking a day to consider, I'm curious if you've had any further thoughts on our discussion. Please let me know if you'd like to explore this further or if your focus has shifted.",
+          "_agent": "MessageAgent",
+          "_success": true
+        },
+        "attempt_number": 1,
+        "max_attempts": 4
+      }
+    }
+  ]
+}
